@@ -1,10 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vistorx/CatWandConnect/main/media/logo/logo-320.png" alt="CatWandConnect logo" width="160">
+  <img src="https://raw.githubusercontent.com/vistorx/ha-catwandconnect/main/custom_components/catwandconnect/brand/icon.png" alt="CatWandConnect logo" width="160">
 </p>
 
 # CatWandConnect for Home Assistant
 
 The Home Assistant integration for [CatWandConnect](https://github.com/vistorx/CatWandConnect), the open-hardware robot that plays with your cat by moving a toy wand.
+
+![The ready-made dashboard: Play session, Session duration and Stow, the joystick card, positions and maximum speeds](https://raw.githubusercontent.com/vistorx/ha-catwandconnect/main/media/dashboard.png)
 
 > **Status: first release, being tested.** Needs CatWandConnect firmware **0.2.0-beta.2** or later and Home Assistant **2026.10** or later. The [MQTT connection](https://vistorx.github.io/CatWandConnect/home-assistant/) keeps working for any version.
 
