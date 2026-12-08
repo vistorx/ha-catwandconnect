@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vistorx/CatWandConnect/main/media/logo/logo-320.png" alt="CatWandConnect logo" width="160">
+  <img src="https://raw.githubusercontent.com/vistorx/ha-catwandconnect/main/custom_components/catwandconnect/brand/icon.png" alt="CatWandConnect logo" width="160">
 </p>
 
 # CatWandConnect for Home Assistant
