@@ -111,6 +111,9 @@
       },
       "session_duration": {
         "name": "Session duration"
+      },
+      "speed": {
+        "name": "Speed"
       }
     },
     "sensor": {
