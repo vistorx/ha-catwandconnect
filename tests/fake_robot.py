@@ -470,6 +470,10 @@ class FakeRobot:
             minutes = body["sessionMinutes"]
             if not isinstance(minutes, int) or not 1 <= minutes <= 60:
                 return self._error(400, "session_duration_out_of_range")
+        if "playSpeed" in body:
+            speed = body["playSpeed"]
+            if not isinstance(speed, (int, float)) or not 0.1 <= speed <= 1:
+                return self._error(400, "play_speed_out_of_range")
         # Validated as a whole, like the firmware: nothing changes on an error.
         axes = {axis: dict(values) for axis, values in self.axes.items()}
         for axis, values in body.get("axes", {}).items():

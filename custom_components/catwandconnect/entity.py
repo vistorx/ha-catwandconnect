@@ -24,6 +24,7 @@ ENGLISH_NAMES = {
     "stow": "Stow",
     "play_session": "Play session",
     "session_duration": "Session duration",
+    "speed": "Speed",
     "horizontal_position": "Horizontal position",
     "vertical_position": "Vertical position",
     "horizontal_max_speed": "Horizontal maximum speed",
