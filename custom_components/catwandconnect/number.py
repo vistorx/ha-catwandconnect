@@ -1,4 +1,4 @@
-"""Position and maximum speed of each Axis, and the Session duration."""
+"""Position and maximum speed of each Axis, the Speed slider and the Session duration."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from homeassistant.components.number import (
     NumberEntityDescription,
     NumberMode,
 )
-from homeassistant.const import DEGREE, UnitOfTime
+from homeassistant.const import DEGREE, PERCENTAGE, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -111,17 +111,29 @@ SESSION_DURATION = NumberEntityDescription(
     mode=NumberMode.BOX,
 )
 
+# The main screen's speed slider, shown in percent like on the robot's page.
+SPEED = NumberEntityDescription(
+    key="speed",
+    translation_key="speed",
+    native_unit_of_measurement=PERCENTAGE,
+    native_min_value=10,
+    native_max_value=100,
+    native_step=5,
+    mode=NumberMode.SLIDER,
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: CatWandConnectConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Add the position, maximum speed and Session duration numbers."""
+    """Add the position, maximum speed, Speed and Session duration numbers."""
     live = entry.runtime_data
     async_add_entities(
         [
             *(AxisNumber(live, description) for description in NUMBERS),
+            SpeedNumber(live, SPEED),
             SessionDurationNumber(live, SESSION_DURATION),
         ]
     )
@@ -190,4 +202,24 @@ class SessionDurationNumber(CatWandConnectEntity, NumberEntity):
         """Change the Session duration (no PIN needed)."""
         await self._command(
             self.live.client.update_settings({"sessionMinutes": round(value)})
+        )
+
+
+class SpeedNumber(CatWandConnectEntity, NumberEntity):
+    """The main screen's speed slider: how fast Manual control moves the wand."""
+
+    _platform_domain = "number"
+
+    @property
+    def native_value(self) -> float | None:
+        """The slider pushed on /ws, in whole percent."""
+        state = self.live.state
+        if state is None or state.play_speed is None:
+            return None
+        return round(state.play_speed * 100)
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Move the slider (no PIN needed); every open page follows."""
+        await self._command(
+            self.live.client.update_settings({"playSpeed": round(value) / 100})
         )

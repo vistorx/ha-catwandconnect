@@ -38,6 +38,7 @@ from .common import (
     H_POSITION,
     PLAY_SESSION,
     SESSION_DURATION,
+    SPEED,
     STOW,
     V_MAX_SPEED,
     set_up,
@@ -145,6 +146,28 @@ async def test_session_duration_number(hass: HomeAssistant, robot: FakeRobot) ->
 
     await _turn(hass, SERVICE_TURN_ON)
     assert robot.play_remaining == 25 * 60
+
+
+async def test_speed_number_is_the_speed_slider(hass: HomeAssistant, robot: FakeRobot) -> None:
+    """The main screen's speed slider, in percent, both ways (CatWandConnect#280)."""
+    robot.play_speed = 0.6
+    await set_up(hass, robot)
+    speed = hass.states.get(SPEED)
+    assert float(speed.state) == 60
+    assert (speed.attributes[ATTR_MIN], speed.attributes[ATTR_MAX]) == (10, 100)
+    assert speed.attributes[ATTR_STEP] == 5
+    assert speed.attributes[ATTR_MODE] == "slider"
+    assert speed.attributes[ATTR_UNIT_OF_MEASUREMENT] == "%"
+
+    # No PIN needed, like the slider on the robot's page.
+    await _set(hass, SPEED, 85)
+    assert robot.commands[-1] == ("PUT", "/api/settings", {"playSpeed": 0.85}, False)
+    await until(lambda: state_of(hass, SPEED) == "85")
+
+    # Someone moves the slider on the robot's page.
+    robot.play_speed = 0.35
+    await robot.push_state()
+    await until(lambda: state_of(hass, SPEED) == "35")
 
 
 async def test_stow_button(hass: HomeAssistant, robot: FakeRobot) -> None:

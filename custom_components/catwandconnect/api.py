@@ -113,6 +113,8 @@ class RobotState:
     calibrated: bool
     session_minutes: int | None
     name: str | None
+    # The main screen's speed slider, 0.1–1; None on a message without it.
+    play_speed: float | None = None
     # Seconds left in the Play session, rounded up; None when no session
     # runs or the firmware doesn't say.
     play_remaining: int | None = None
@@ -213,6 +215,7 @@ class RobotSocket:
                 play_remaining=remaining
                 if isinstance(remaining, int) and not isinstance(remaining, bool)
                 else None,
+                play_speed=_number(data.get("playSpeed")),
                 sessions_today=(
                     today if isinstance(today, int) and not isinstance(today, bool) else None
                 ),
