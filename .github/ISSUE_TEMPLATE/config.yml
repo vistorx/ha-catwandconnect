@@ -1,0 +1,13 @@
+# Issues are on because the Marketplace catalog requires it. Support lives in
+# the main repository, so this page only sends people there.
+blank_issues_enabled: false
+contact_links:
+  - name: Bug or idea
+    url: https://github.com/vistorx/CatWandConnect/issues/new/choose
+    about: Open it in the main CatWandConnect repository. For a bug in this integration, pick "Home Assistant integration (HACS)" as the area.
+  - name: Question or setup help
+    url: https://discord.gg/Rbqge3v9dk
+    about: Ask in #support on the CatWandConnect Discord server. No GitHub account needed; English or French welcome.
+  - name: Security vulnerability
+    url: https://github.com/vistorx/CatWandConnect/security/advisories/new
+    about: Report it privately. Never in a public issue.

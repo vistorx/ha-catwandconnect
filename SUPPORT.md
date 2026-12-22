@@ -1,6 +1,6 @@
 # Getting help
 
-This repository has no issue tracker: support for the CatWandConnect Home Assistant integration happens in the main project.
+Support for the CatWandConnect Home Assistant integration happens in the main project, not in this repository's issues.
 
 - **Bug:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose) and pick *Home Assistant integration (HACS)* as the area. Include your Home Assistant version, the integration version and the robot's firmware version.
 - **Question:** the [CatWandConnect Discord](https://discord.gg/Rbqge3v9dk).
