@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import time
+from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -71,6 +72,15 @@ async def test_sets_the_time_again_after_the_robot_comes_back(
     await robot.disconnect()
     await until(lambda: robot.clock is not None)
     assert len(robot.time_headers) == 2
+
+
+async def test_gives_the_time_again_while_connected(
+    hass: HomeAssistant, robot: FakeRobot, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(live, "TIME_INTERVAL", timedelta(milliseconds=50))
+    entry = await set_up(hass, robot)
+    await until(lambda: len(robot.time_headers) >= 3)
+    assert entry.runtime_data.connections == 1  # without reconnecting
 
 
 async def test_creates_the_event_entity_and_the_sensor(
