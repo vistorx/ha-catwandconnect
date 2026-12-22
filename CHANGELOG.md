@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in each version of the CatWandConnect integration for Home Assistant. HACS offers each new version under **HACS → CatWandConnect → Update**; restart Home Assistant afterwards.
+What changed in each version of the CatWandConnect integration for Home Assistant. Home Assistant offers each new version in **Settings** and in the Marketplace (HACS before Home Assistant 2026.11); restart Home Assistant afterwards.
 
 ## Unreleased
 

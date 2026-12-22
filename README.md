@@ -22,16 +22,21 @@ The Home Assistant integration for [CatWandConnect](https://github.com/vistorx/C
 
 The MQTT connection stays supported. Pick the one that suits you: this integration for the shortest setup, MQTT if you already run a broker.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-Through [HACS](https://hacs.xyz/), as a custom repository:
+[![Open the CatWandConnect integration in your Home Assistant.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=vistorx&repository=ha-catwandconnect&category=integration)
 
-1. In Home Assistant, open **HACS**, the three dots at the top right, **Custom repositories**.
-2. Add `https://github.com/vistorx/ha-catwandconnect` with the type **Integration**.
-3. Search for **CatWandConnect** in HACS, **Download**, then restart Home Assistant.
-4. The robot shows under **Settings → Devices & services → Discovered**. Click **Add** (or **Add integration → CatWandConnect** and type its IP address).
+1. Click the button above (or open **Settings → Marketplace → Add from link** and paste `https://github.com/vistorx/ha-catwandconnect`), and confirm adding the custom repository. Home Assistant asks you to connect a GitHub account the first time: any free account works, and it only reads public information.
+2. Click **Install**, and restart Home Assistant if it asks you to.
+3. Add the robot: it shows under **Settings → Devices & services → Discovered**. If it doesn't, click the button below and type its address.
+
+[![Set up CatWandConnect in your Home Assistant.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=catwandconnect)
+
+**Home Assistant 2026.10:** the Marketplace arrived in 2026.11. Before that, install [HACS](https://hacs.xyz/) first; the same button then opens HACS. By hand: **HACS**, the three dots at the top right, **Custom repositories**, add the address above with the type **Integration**, then **Download** and restart.
 
 Full guide, dashboard and troubleshooting: [Home Assistant on the CatWandConnect website](https://vistorx.github.io/CatWandConnect/home-assistant/).
+<!-- ha-marketplace:exclude-end -->
 
 ## Joystick card
 
