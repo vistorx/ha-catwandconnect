@@ -10,7 +10,7 @@ limits and maximum speeds, which the state messages don't carry.
 
 On each connection it also says hello (so the robot's Play session journal
 credits Home Assistant's commands) and, when the firmware keeps the journal,
-gives the robot, then and once a day, Home Assistant's time and its zone's summer-time changes: the
+gives the robot, then and every hour, Home Assistant's time and its zone's summer-time changes: the
 robot has no other clock than the browser's and Home Assistant's (CatWandConnect
 ADR 0013 and 0017), and its Schedule waits until it has the time. Journal events are
 passed on to the event entity as they come; old ones are never replayed.
@@ -50,8 +50,9 @@ _LOGGER = logging.getLogger(__name__)
 RECONNECT_DELAYS: tuple[float, ...] = (1, 2, 5, 10, 30)
 
 # How often the robot gets the time again while connected: its own clock drifts
-# by seconds a day, and a connection can last for months.
-TIME_INTERVAL = timedelta(days=1)
+# by seconds a day, a connection can last for months, and a phone with a wrong
+# clock may have set it meanwhile.
+TIME_INTERVAL = timedelta(hours=1)
 
 # Activities whose end may have changed the settings the entities show.
 _SETTINGS_ACTIVITIES = ("calibrating", "tuning_speed")
