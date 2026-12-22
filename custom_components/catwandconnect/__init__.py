@@ -96,10 +96,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: CatWandConnectConfigEntr
 
     try:
         has_journal = await client.has_journal()
+        has_schedule = await client.has_schedule()
     except CannotConnect as err:
         raise ConfigEntryNotReady(f"Robot at {client.host} unreachable") from err
 
-    live = RobotLive(hass, entry, client, device_id, info, has_journal)
+    live = RobotLive(hass, entry, client, device_id, info, has_journal, has_schedule)
     entry.runtime_data = live
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     live.start()

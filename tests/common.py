@@ -26,6 +26,9 @@ FIRMWARE = "update.catwandconnect_firmware"
 PLAY_SESSION_END = "sensor.catwandconnect_play_session_end"
 PLAY_SESSION_EVENT = "event.catwandconnect_play_session"
 SESSIONS_TODAY = "sensor.catwandconnect_sessions_today"
+SCHEDULE = "switch.catwandconnect_schedule"
+AUTOMATIC_SESSIONS = "switch.catwandconnect_automatic_sessions"
+NEXT_PLAY_SESSION = "sensor.catwandconnect_next_play_session"
 
 
 async def until(predicate: Callable[[], bool], timeout: float = 5) -> None:

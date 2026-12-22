@@ -86,7 +86,7 @@
               "rest_time": "Temps de repos",
               "daily_limit": "Limite du jour",
               "quiet_hours": "Heures calmes",
-              "automatic_off": "Jeu automatique coupé",
+              "automatic_off": "Sessions automatiques coupées",
               "stop": "Arrêt",
               "stow": "Rangement",
               "manual_control": "Contrôle manuel",
@@ -134,11 +134,20 @@
       },
       "sessions_today": {
         "name": "Sessions aujourd'hui"
+      },
+      "next_play_session": {
+        "name": "Prochaine session de jeu"
       }
     },
     "switch": {
       "play_session": {
         "name": "Session de jeu"
+      },
+      "schedule": {
+        "name": "Programmation"
+      },
+      "automatic_sessions": {
+        "name": "Sessions automatiques"
       }
     },
     "update": {

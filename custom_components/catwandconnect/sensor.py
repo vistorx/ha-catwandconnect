@@ -1,8 +1,8 @@
-"""Sensors: the robot's activity, when its Play session ends, and the Play sessions started today."""
+"""Sensors: the robot's activity, when its Play session ends, the sessions started today and the next one."""
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -44,13 +44,19 @@ SESSIONS_TODAY = SensorEntityDescription(
     state_class=SensorStateClass.TOTAL_INCREASING,
 )
 
+NEXT_PLAY_SESSION = SensorEntityDescription(
+    key="next_play_session",
+    translation_key="next_play_session",
+    device_class=SensorDeviceClass.TIMESTAMP,
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: CatWandConnectConfigEntry,
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Add the Activity and Play session end sensors, and Sessions today if the robot keeps a journal."""
+    """Add the Activity and Play session end sensors, and those the firmware offers."""
     live = entry.runtime_data
     entities: list[SensorEntity] = [
         ActivitySensor(live, ACTIVITY),
@@ -58,6 +64,8 @@ async def async_setup_entry(
     ]
     if live.has_journal:
         entities.append(SessionsTodaySensor(live, SESSIONS_TODAY))
+    if live.has_schedule:
+        entities.append(NextPlaySessionSensor(live, NEXT_PLAY_SESSION))
     async_add_entities(entities)
 
 
@@ -127,3 +135,21 @@ class SessionsTodaySensor(CatWandConnectEntity, SensorEntity):
         """The count, or unknown."""
         state = self.live.state
         return state.sessions_today if state is not None else None
+
+
+class NextPlaySessionSensor(CatWandConnectEntity, SensorEntity):
+    """When the robot's Schedule starts its next Play session.
+
+    Unknown when nothing will start (a switch is off, no Time slot) and while
+    the robot has no clock.
+    """
+
+    _platform_domain = "sensor"
+
+    @property
+    def native_value(self) -> datetime | None:
+        """The start, or unknown."""
+        state = self.live.state
+        if state is None or state.next_play is None:
+            return None
+        return datetime.fromtimestamp(state.next_play, UTC)
