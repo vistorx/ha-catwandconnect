@@ -36,8 +36,9 @@ class PlaySessionEvent(CatWandConnectEntity, EventEntity):
     """Fires with event type started, ended, stopped or refused.
 
     Attributes: `source` (device_interface, home_assistant_mqtt,
-    home_assistant_native…) and `reason` (stop, stow, manual_control… for a
-    stop; busy, not_calibrated… for a refusal; None otherwise).
+    home_assistant_native, stop_button…) and `reason` (stop, stow,
+    manual_control… for a stop; busy, not_calibrated… for a refusal; None
+    otherwise).
     """
 
     _platform_domain = "event"

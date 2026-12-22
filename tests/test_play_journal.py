@@ -7,7 +7,9 @@ journal credits its commands) and gives it Home Assistant's time on connect.
 
 from __future__ import annotations
 
+import json
 import time
+from pathlib import Path
 
 import pytest
 from homeassistant.components.event import ATTR_EVENT_TYPE, ATTR_EVENT_TYPES
@@ -122,6 +124,31 @@ async def test_commands_from_home_assistant_are_journaled_as_the_native_integrat
     assert attributes["source"] == "home_assistant_native"
     assert attributes["reason"] == "stop"
     assert [e["source"] for e in robot.journal_events] == ["home_assistant_native"] * 2
+
+
+async def test_a_session_stopped_by_the_stop_button_says_so(
+    hass: HomeAssistant, robot: FakeRobot
+) -> None:
+    await set_up(hass, robot)
+    await robot.record("stopped", "stop_button", "stow")
+    await until(lambda: hass.states.get(PLAY_SESSION_EVENT).attributes.get(ATTR_EVENT_TYPE) == "stopped")
+    attributes = hass.states.get(PLAY_SESSION_EVENT).attributes
+    assert attributes["source"] == "stop_button"
+    assert attributes["reason"] == "stow"
+
+
+@pytest.mark.parametrize(
+    ("file", "name"),
+    [
+        ("strings.json", "Stop button"),
+        ("translations/en.json", "Stop button"),
+        ("translations/fr.json", "Bouton d'arrêt"),
+    ],
+)
+def test_the_stop_button_source_is_translated(file: str, name: str) -> None:
+    text = (Path(live.__file__).parent / file).read_text(encoding="utf-8")
+    source = json.loads(text)["entity"]["event"]["play_session"]["state_attributes"]["source"]
+    assert source["state"]["stop_button"] == name
 
 
 async def test_unknown_event_types_are_ignored(hass: HomeAssistant, robot: FakeRobot) -> None:

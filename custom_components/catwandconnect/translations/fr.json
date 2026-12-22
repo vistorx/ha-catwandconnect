@@ -74,7 +74,8 @@
               "home_assistant_mqtt": "Home Assistant (MQTT)",
               "home_assistant_native": "Home Assistant (intégration)",
               "paw_tap": "Coup de patte",
-              "schedule": "Programmation"
+              "schedule": "Programmation",
+              "stop_button": "Bouton d'arrêt"
             }
           },
           "reason": {

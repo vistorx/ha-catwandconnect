@@ -4,6 +4,7 @@ What changed in each version of the CatWandConnect integration for Home Assistan
 
 ## Unreleased
 
+- **Stopped from the robot's Stop button.** With a firmware that supports the optional Stop button on the robot (vistorx/CatWandConnect#238), the *Play session* event says when a session was stopped with it: `source` is `stop_button`, shown as *Stop button*. Nothing changes with an older firmware.
 - **The speed slider in Home Assistant.** A new *Speed* number (`number.catwandconnect_speed`, 10–100 %) is the robot's main-screen speed slider: change how fast the wand moves, joystick card included, and see it follow when someone moves it on the robot's page. The ready-made dashboard on the CatWandConnect website has it next to the joystick. Works with the firmware you already have.
 - **The new CatWandConnect icon in Home Assistant.** The integration now shows the new CatWandConnect icon (a wand and its feather) in Settings → Devices & services and in the Marketplace, and its page in the Marketplace no longer shows a broken image at the top. Restart Home Assistant after the update to see it.
 - **When does the Play session end?** A new *Play session end* sensor (`sensor.catwandconnect_play_session_end`) shows when the running Play session ends, as "in 7 minutes" on your dashboards, and reads *Unknown* when no session runs. Use it in automations, for example to be told a few minutes before the robot Stows. Works with the firmware you already have.
