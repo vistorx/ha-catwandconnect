@@ -72,9 +72,8 @@ See the [changelog](CHANGELOG.md). New versions are announced in the CatWandConn
 
 ## Help and bug reports
 
-Support for this integration happens in the main CatWandConnect repository, not here:
-
-- **Bug in the integration:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose), and pick *Home Assistant integration (HACS)* as the area.
+- **Bug in the integration:** [open an issue here](https://github.com/vistorx/ha-catwandconnect/issues/new/choose), with the integration's diagnostics.
+- **Problem with the robot, its page, its firmware or the MQTT connection:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose).
 - **Question or setup help:** the [CatWandConnect Discord](https://discord.gg/Rbqge3v9dk).
 - **Security issue:** [report it privately](https://github.com/vistorx/CatWandConnect/security/advisories/new).
 
@@ -84,7 +83,7 @@ See [Getting help](https://vistorx.github.io/CatWandConnect/support/).
 
 A change users notice adds a line under `## Unreleased` in `CHANGELOG.md`, written for them. Releasing `vX.Y.Z` needs that section renamed to the version: the release workflow turns it into the release notes and the Discord announcement. That workflow runs in the `release` environment and waits for the owner's approval (**Actions → Release → Review deployments**).
 
-Pull requests are welcome here. For anything beyond a small fix, open an issue in [CatWandConnect](https://github.com/vistorx/CatWandConnect/issues) first so we can agree on the approach. The integration only uses the robot's documented [API](https://vistorx.github.io/CatWandConnect/api/); changes to the robot itself go to the main repository.
+Pull requests are welcome here. For anything beyond a small fix, open an [issue](https://github.com/vistorx/ha-catwandconnect/issues) first so we can agree on the approach. The integration only uses the robot's documented [API](https://vistorx.github.io/CatWandConnect/api/); changes to the robot itself go to the main repository.
 
 ## Development
 

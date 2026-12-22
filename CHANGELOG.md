@@ -4,6 +4,7 @@ What changed in each version of the CatWandConnect integration for Home Assistan
 
 ## Unreleased
 
+- **Report a problem in the right place.** Bugs in the integration now have their own form, in [this repository](https://github.com/vistorx/ha-catwandconnect/issues/new/choose); Home Assistant's *Known issues* link opens it too. Problems with the robot itself stay in the main CatWandConnect repository.
 - **Stopped from the robot's Stop button.** With a firmware that supports the optional Stop button on the robot (vistorx/CatWandConnect#238), the *Play session* event says when a session was stopped with it: `source` is `stop_button`, shown as *Stop button*. Nothing changes with an older firmware.
 - **Your robot's Schedule, in Home Assistant.** With a firmware that has the Schedule (vistorx/CatWandConnect#176), the robot starts Play sessions by itself at the times set on its page. Two new switches, *Schedule* (pauses every slot, for the holidays) and *Automatic sessions* (blocks every session the robot starts by itself), and a *Next Play session* sensor that shows when the next one starts. With an older firmware they aren't created, and they appear by themselves after the robot's update.
 - **The Schedule survives a power cut.** The integration gives the robot the time and the summer-time changes to come each time it connects, then every hour, so the robot plays at the right hour without opening its page.

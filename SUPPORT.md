@@ -1,8 +1,9 @@
 # Getting help
 
-Support for the CatWandConnect Home Assistant integration happens in the main project, not in this repository's issues.
+Bugs in the CatWandConnect integration for Home Assistant are reported in this repository. Everything about the robot itself is in the main project.
 
-- **Bug:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose) and pick *Home Assistant integration (HACS)* as the area. Include your Home Assistant version, the integration version and the robot's firmware version.
+- **Bug in the integration:** [open an issue here](https://github.com/vistorx/ha-catwandconnect/issues/new/choose). Include your Home Assistant version, the integration version, the robot's firmware version and the integration's diagnostics.
+- **Problem with the robot, its page, its firmware or the MQTT connection:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose).
 - **Question:** the [CatWandConnect Discord](https://discord.gg/Rbqge3v9dk).
 - **Security vulnerability:** [private report](https://github.com/vistorx/CatWandConnect/security/advisories/new), never a public issue.
 

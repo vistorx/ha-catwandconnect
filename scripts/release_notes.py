@@ -16,8 +16,8 @@ import re
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOOTER = ("**Found a problem?** [Open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose) "
-          "(area *Home Assistant integration (HACS)*, attach the integration's diagnostics), or ask on "
+FOOTER = ("**Found a problem?** [Open an issue](https://github.com/vistorx/ha-catwandconnect/issues/new/choose) "
+          "(attach the integration's diagnostics), or ask on "
           "[Discord](https://discord.gg/Rbqge3v9dk).")
 DISCORD_LIMIT = 2000
 
