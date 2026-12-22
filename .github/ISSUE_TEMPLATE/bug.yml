@@ -1,0 +1,64 @@
+name: Bug report
+description: Something in the CatWandConnect integration for Home Assistant does not work as expected.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. English or French welcome (le français est bienvenu).
+        **Security problem?** Do not report it here: [report it privately](https://github.com/vistorx/CatWandConnect/security/advisories/new).
+        This form is for the integration only (entities, joystick card, setup, updates from Home Assistant). For the robot itself, its page or the MQTT connection, use the [CatWandConnect forms](https://github.com/vistorx/CatWandConnect/issues/new/choose).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we make it happen again? Leave empty if you don't know.
+  - type: input
+    id: integration-version
+    attributes:
+      label: Integration version
+      description: Shown in Settings → Devices & services → CatWandConnect.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: ha-version
+    attributes:
+      label: Home Assistant version
+      description: Shown in Settings → About.
+      placeholder: 2026.12.1
+    validations:
+      required: true
+  - type: input
+    id: firmware-version
+    attributes:
+      label: Robot firmware version
+      description: Shown on the robot's Info page.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: |
+        Settings → Devices & services → CatWandConnect → ⋮ → **Download diagnostics**, then drag the file here.
+        Your Settings PIN, Wi-Fi name and addresses are already hidden. If the robot can't be added, leave it empty and say so.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Home Assistant log
+      description: Optional. Settings → System → Logs, the lines that mention catwandconnect. Check that they hold no password.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Screenshots, your dashboard card, what you already tried.
