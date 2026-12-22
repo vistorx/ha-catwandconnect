@@ -4,15 +4,29 @@ What changed in each version of the CatWandConnect integration for Home Assistan
 
 ## Unreleased
 
-- **Report a problem in the right place.** Bugs in the integration now have their own form, in [this repository](https://github.com/vistorx/ha-catwandconnect/issues/new/choose); Home Assistant's *Known issues* link opens it too. Problems with the robot itself stay in the main CatWandConnect repository.
-- **Stopped from the robot's Stop button.** With a firmware that supports the optional Stop button on the robot (vistorx/CatWandConnect#238), the *Play session* event says when a session was stopped with it: `source` is `stop_button`, shown as *Stop button*. Nothing changes with an older firmware.
+## 0.3.0 - 2026-12-22
+
+**Your cat's Play sessions, planned and followed from Home Assistant.** The robot's Schedule, its speed slider, the end of the running session and a history of what happened, all in Home Assistant. Some of it needs a recent robot firmware: what yours doesn't have simply isn't created, and appears by itself after its update.
+
+### Highlights
+
 - **Your robot's Schedule, in Home Assistant.** With a firmware that has the Schedule (vistorx/CatWandConnect#176), the robot starts Play sessions by itself at the times set on its page. Two new switches, *Schedule* (pauses every slot, for the holidays) and *Automatic sessions* (blocks every session the robot starts by itself), and a *Next Play session* sensor that shows when the next one starts. With an older firmware they aren't created, and they appear by themselves after the robot's update.
 - **The Schedule survives a power cut.** The integration gives the robot the time and the summer-time changes to come each time it connects, then every hour, so the robot plays at the right hour without opening its page.
 - **The speed slider in Home Assistant.** A new *Speed* number (`number.catwandconnect_speed`, 10–100 %) is the robot's main-screen speed slider: change how fast the wand moves, joystick card included, and see it follow when someone moves it on the robot's page. The ready-made dashboard on the CatWandConnect website has it next to the joystick. Works with the firmware you already have.
-- **The new CatWandConnect icon in Home Assistant.** The integration now shows the new CatWandConnect icon (a wand and its feather) in Settings → Devices & services and in the Marketplace, and its page in the Marketplace no longer shows a broken image at the top. Restart Home Assistant after the update to see it.
 - **When does the Play session end?** A new *Play session end* sensor (`sensor.catwandconnect_play_session_end`) shows when the running Play session ends, as "in 7 minutes" on your dashboards, and reads *Unknown* when no session runs. Use it in automations, for example to be told a few minutes before the robot Stows. Works with the firmware you already have.
 - **Play session events.** A new *Play session* event entity fires each time a Play session starts, ends, is stopped (Stop, Stow, the joystick…) or is refused (busy, not calibrated), with where it came from and why, for your automations. A *Sessions today* sensor counts the sessions started since midnight. They need a robot firmware with the Play session journal (vistorx/CatWandConnect#239); with an older one they aren't created, and they appear by themselves after the robot's update.
+- **Stopped from the robot's Stop button.** With a firmware that supports the optional Stop button on the robot (vistorx/CatWandConnect#238), the *Play session* event says when a session was stopped with it: `source` is `stop_button`, shown as *Stop button*. Nothing changes with an older firmware.
 - **The robot knows the time.** The integration gives the robot Home Assistant's time and time zone each time it connects, so the robot's journal shows when things happened. The robot still never connects to the internet.
+- **The new CatWandConnect icon in Home Assistant.** The integration now shows the new CatWandConnect icon (a wand and its feather) in Settings → Devices & services and in the Marketplace, and its page in the Marketplace no longer shows a broken image at the top. Restart Home Assistant after the update to see it.
+- **Report a problem in the right place.** Bugs in the integration now have their own form, in [this repository](https://github.com/vistorx/ha-catwandconnect/issues/new/choose); Home Assistant's *Known issues* link opens it too. Problems with the robot itself stay in the main CatWandConnect repository.
+
+### Update
+
+Home Assistant offers the update in **Settings** and in the Marketplace (HACS before Home Assistant 2026.11). Restart Home Assistant afterwards.
+
+### Known issues
+
+- The Schedule and the Stop button need the robot's next firmware, 0.3.0-beta.3, not released yet.
 
 ## 0.2.0 - 2026-10-15
 
