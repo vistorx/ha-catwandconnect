@@ -1,0 +1,13 @@
+# Bugs of the integration are reported here; everything about the robot itself
+# goes to the main repository (its ADR 0010).
+blank_issues_enabled: false
+contact_links:
+  - name: Problem with the robot, its page, its firmware or MQTT
+    url: https://github.com/vistorx/CatWandConnect/issues/new/choose
+    about: Open it in the main CatWandConnect repository.
+  - name: Question, idea or setup help
+    url: https://discord.gg/Rbqge3v9dk
+    about: Ask in #support on the CatWandConnect Discord server. No GitHub account needed; English or French welcome.
+  - name: Security vulnerability
+    url: https://github.com/vistorx/CatWandConnect/security/advisories/new
+    about: Report it privately. Never in a public issue.

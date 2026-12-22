@@ -12,12 +12,15 @@ from homeassistant.helpers import entity_registry as er
 
 from .common import (
     ACTIVITY,
+    AUTOMATIC_SESSIONS,
     FIRMWARE,
     H_MAX_SPEED,
     H_POSITION,
+    NEXT_PLAY_SESSION,
     PLAY_SESSION,
     PLAY_SESSION_END,
     PLAY_SESSION_EVENT,
+    SCHEDULE,
     SESSION_DURATION,
     SESSIONS_TODAY,
     SPEED,
@@ -31,6 +34,7 @@ from .fake_robot import FakeRobot
 ALL = {
     ACTIVITY, FIRMWARE, H_MAX_SPEED, H_POSITION, PLAY_SESSION, PLAY_SESSION_END, PLAY_SESSION_EVENT,
     SESSION_DURATION, SESSIONS_TODAY, SPEED, STOW, V_MAX_SPEED, V_POSITION,
+    AUTOMATIC_SESSIONS, NEXT_PLAY_SESSION, SCHEDULE,
 }
 
 
@@ -42,6 +46,7 @@ async def test_french_home_assistant_gets_english_ids(hass: HomeAssistant, robot
     # The names are still translated.
     assert hass.states.get(PLAY_SESSION).attributes["friendly_name"] == "CatWandConnect Session de jeu"
     assert hass.states.get(SESSIONS_TODAY).attributes["friendly_name"] == "CatWandConnect Sessions aujourd'hui"
+    assert hass.states.get(SCHEDULE).attributes["friendly_name"] == "CatWandConnect Programmation"
 
 
 async def test_ids_follow_the_robot_name(hass: HomeAssistant, robot: FakeRobot) -> None:

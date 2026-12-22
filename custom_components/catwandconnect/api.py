@@ -121,6 +121,12 @@ class RobotState:
     # Play sessions started today; None while the robot has no clock, or on a
     # firmware without the Play session journal.
     sessions_today: int | None = None
+    # The Schedule and Automatic sessions switches; None on a firmware
+    # without the Schedule.
+    schedule_on: bool | None = None
+    automatic_on: bool | None = None
+    # The Next Play session, in seconds since 1970 UTC; None when unknown.
+    next_play: int | None = None
 
 
 @dataclass(frozen=True)
@@ -205,6 +211,12 @@ class RobotSocket:
             minutes = data.get("sessionMinutes")
             play = data.get("play")
             remaining = play.get("remaining") if isinstance(play, dict) else None
+            schedule = data.get("schedule")
+            if not isinstance(schedule, dict):
+                schedule = {}
+            enabled = schedule.get("enabled")
+            automatic = schedule.get("automatic")
+            next_play = schedule.get("next")
             yield RobotState(
                 h=_number(data.get("h")),
                 v=_number(data.get("v")),
@@ -218,6 +230,13 @@ class RobotSocket:
                 play_speed=_number(data.get("playSpeed")),
                 sessions_today=(
                     today if isinstance(today, int) and not isinstance(today, bool) else None
+                ),
+                schedule_on=enabled if isinstance(enabled, bool) else None,
+                automatic_on=automatic if isinstance(automatic, bool) else None,
+                next_play=(
+                    next_play
+                    if isinstance(next_play, int) and not isinstance(next_play, bool)
+                    else None
                 ),
             )
 
@@ -353,19 +372,36 @@ class CatWandConnectClient:
 
     async def has_journal(self) -> bool:
         """Whether the firmware keeps the Play session journal (GET /api/journal)."""
-        status, body = await self._request("GET", "/api/journal")
+        return await self._offers("/api/journal")
+
+    async def has_schedule(self) -> bool:
+        """Whether the firmware has the Schedule (GET /api/schedule)."""
+        return await self._offers("/api/schedule")
+
+    async def _offers(self, path: str) -> bool:
+        status, body = await self._request("GET", path)
         if status == 404:
             return False
         if status != 200 or not isinstance(body, dict):
-            raise CannotConnect(f"GET /api/journal answered {status}")
+            raise CannotConnect(f"GET {path} answered {status}")
         return True
 
-    async def set_time(self, epoch_ms: int, offset_minutes: int, zone: str) -> None:
-        """Set the Robot clock (POST /api/time, no PIN)."""
+    async def update_schedule(self, changes: dict[str, Any]) -> None:
+        """Change some fields of the Schedule (PUT /api/schedule)."""
+        await self._command("PUT", "/api/schedule", changes)
+
+    async def set_time(
+        self, epoch_ms: int, offset_minutes: int, zone: str, offsets: list[list[int]]
+    ) -> None:
+        """Set the Robot clock (POST /api/time, no PIN).
+
+        `offsets` are the zone's for the years to come (zone.py); a firmware
+        without the Schedule ignores them.
+        """
         status, _ = await self._request(
             "POST",
             "/api/time",
-            {"epochMs": epoch_ms, "offset": offset_minutes, "zone": zone},
+            {"epochMs": epoch_ms, "offset": offset_minutes, "zone": zone, "offsets": offsets},
         )
         if status != 200:
             raise CannotConnect(f"POST /api/time answered {status}")

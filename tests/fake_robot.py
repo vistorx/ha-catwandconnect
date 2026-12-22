@@ -15,6 +15,10 @@ The Play session journal (firmware with ``journal=True``, the default):
 ``{"t":"journal"}`` messages. Commands record their events with the source the
 firmware would: ``home_assistant_native`` for requests carrying
 ``X-CatWandConnect-Client: home_assistant`` and sockets that said hello.
+
+The Schedule (firmware with ``schedule=True``, the default): ``GET`` and
+``PUT /api/schedule`` (PIN-protected) and ``schedule`` in the state. The robot
+works out ``next_play`` itself; here a test sets it.
 """
 
 from __future__ import annotations
@@ -104,6 +108,11 @@ class FakeRobot:
     sessions_today: int = 0
     clock: dict[str, Any] | None = None
     time_headers: list[str | None] = field(default_factory=list)
+    # Schedule: False for a firmware without it.
+    schedule: bool = True
+    schedule_enabled: bool = True
+    automatic: bool = True
+    next_play: int | None = None
     hello_clients: int = 0
     _restart: asyncio.Task[None] | None = None
     _clients: set[web.WebSocketResponse] = field(default_factory=set)
@@ -126,6 +135,8 @@ class FakeRobot:
         app.router.add_get("/ws", self._ws)
         app.router.add_get("/api/journal", self._get_journal)
         app.router.add_post("/api/time", self._post_time)
+        app.router.add_get("/api/schedule", self._get_schedule)
+        app.router.add_put("/api/schedule", self._put_schedule)
         return app
 
     async def start(self) -> None:
@@ -187,7 +198,16 @@ class FakeRobot:
             msg["play"] = {"remaining": self.play_remaining}
         if self.journal:
             msg["sessionsToday"] = self.sessions_today if self.clock else None
+        if self.schedule:
+            msg["schedule"] = {
+                "enabled": self.schedule_enabled,
+                "automatic": self.automatic,
+                "next": self._next(),
+            }
         return msg
+
+    def _next(self) -> int | None:
+        return self.next_play if self.clock and self.schedule_enabled and self.automatic else None
 
     async def record(
         self, what: str, source: str = "device_interface", reason: str | None = None
@@ -391,6 +411,40 @@ class FakeRobot:
         self.time_headers.append(request.headers.get("X-CatWandConnect-Client"))
         await self.push_state()
         return web.json_response({"set": True, "sessionsToday": self.sessions_today})
+
+    def _schedule(self) -> dict[str, Any]:
+        return {
+            "enabled": self.schedule_enabled,
+            "automatic": self.automatic,
+            "slots": [{"start": "18:00", "days": 127, "minutes": None}],
+            "restMinutes": 30,
+            "dailyLimit": 8,
+            "quietHours": {"enabled": False, "from": "22:00", "to": "07:00"},
+            "zone": "Europe/Paris",
+            "clockSet": self.clock is not None,
+            "next": self._next(),
+        }
+
+    async def _get_schedule(self, request: web.Request) -> web.Response:
+        if not self.schedule:
+            raise web.HTTPNotFound
+        return web.json_response(self._schedule())
+
+    async def _put_schedule(self, request: web.Request) -> web.Response:
+        if not self.schedule:
+            raise web.HTTPNotFound
+        if not self._pin_ok(request):
+            return self._error(401, "pin_required")
+        body = await self._json(request)
+        if body is None:
+            return self._error(400, "invalid_json")
+        for key in ("enabled", "automatic"):
+            if not isinstance(body.get(key, True), bool):
+                return self._error(400, "invalid_request")
+        self.schedule_enabled = body.get("enabled", self.schedule_enabled)
+        self.automatic = body.get("automatic", self.automatic)
+        await self.push_state()
+        return web.json_response(self._schedule())
 
     async def _get_play(self, request: web.Request) -> web.Response:
         return web.json_response(self._play())

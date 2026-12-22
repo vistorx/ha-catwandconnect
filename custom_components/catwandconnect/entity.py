@@ -32,6 +32,9 @@ ENGLISH_NAMES = {
     "firmware": "Firmware",
     "play_session_end": "Play session end",
     "sessions_today": "Sessions today",
+    "schedule": "Schedule",
+    "automatic_sessions": "Automatic sessions",
+    "next_play_session": "Next Play session",
 }
 
 

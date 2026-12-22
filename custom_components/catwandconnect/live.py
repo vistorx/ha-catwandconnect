@@ -10,8 +10,9 @@ limits and maximum speeds, which the state messages don't carry.
 
 On each connection it also says hello (so the robot's Play session journal
 credits Home Assistant's commands) and, when the firmware keeps the journal,
-gives the robot Home Assistant's time: the robot has no other clock than the
-browser's and Home Assistant's (CatWandConnect ADR 0013). Journal events are
+gives the robot, then and every hour, Home Assistant's time and its zone's summer-time changes: the
+robot has no other clock than the browser's and Home Assistant's (CatWandConnect
+ADR 0013 and 0017), and its Schedule waits until it has the time. Journal events are
 passed on to the event entity as they come; old ones are never replayed.
 """
 
@@ -21,11 +22,13 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable
+from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import CALLBACK_TYPE, HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers.event import async_track_time_interval
 from homeassistant.util import dt as dt_util
 
 from .api import (
@@ -39,11 +42,17 @@ from .api import (
     RobotState,
 )
 from .const import DOMAIN
+from .zone import zone_offsets
 
 _LOGGER = logging.getLogger(__name__)
 
 # Seconds to wait before each reconnection attempt; the last one repeats.
 RECONNECT_DELAYS: tuple[float, ...] = (1, 2, 5, 10, 30)
+
+# How often the robot gets the time again while connected: its own clock drifts
+# by seconds a day, a connection can last for months, and a phone with a wrong
+# clock may have set it meanwhile.
+TIME_INTERVAL = timedelta(hours=1)
 
 # Activities whose end may have changed the settings the entities show.
 _SETTINGS_ACTIVITIES = ("calibrating", "tuning_speed")
@@ -60,6 +69,7 @@ class RobotLive:
         device_id: str,
         info: RobotInfo,
         has_journal: bool = False,
+        has_schedule: bool = False,
     ) -> None:
         self.hass = hass
         self.entry = entry
@@ -73,6 +83,8 @@ class RobotLive:
         # Whether the firmware keeps the Play session journal; the entities
         # that need it are only created when it does.
         self.has_journal = has_journal
+        # Whether the firmware has the Schedule, likewise.
+        self.has_schedule = has_schedule
         self._listeners: list[CALLBACK_TYPE] = []
         self._event_listeners: list[Callable[[JournalEvent], None]] = []
         self._socket: RobotSocket | None = None
@@ -184,11 +196,13 @@ class RobotLive:
         """Open the socket; if cancelled meanwhile, close it once it's open.
 
         Cancelling aiohttp's ws_connect halfway can leave an open connection
-        behind, so the handshake is shielded and finished before giving up.
+        behind, so the handshake is finished before giving up. (asyncio.wait
+        leaves it running, and unlike shield logs no error if it then fails.)
         """
         opening = asyncio.ensure_future(self.client.socket())
         try:
-            return await asyncio.shield(opening)
+            await asyncio.wait({opening})
+            return opening.result()
         except asyncio.CancelledError:
             try:
                 socket = await opening
@@ -202,10 +216,15 @@ class RobotLive:
         """One connection, from opening the socket until it drops."""
         socket = await self._open()
         self._socket = socket
+        stop_giving_time: CALLBACK_TYPE | None = None
         try:
             self._follow_info(await self.client.info())
             self.settings = await self.client.settings()
             await self._introduce(socket)
+            if self.has_journal:
+                stop_giving_time = async_track_time_interval(
+                    self.hass, self._give_time, TIME_INTERVAL
+                )
             self.connections += 1
             async for message in socket:
                 if isinstance(message, JournalEvent):
@@ -215,6 +234,8 @@ class RobotLive:
                     await self._on_state(message)
             _LOGGER.debug("Robot at %s closed the socket", self.client.host)
         finally:
+            if stop_giving_time is not None:
+                stop_giving_time()
             self._socket = None
             self.state = None
             await socket.close()
@@ -229,6 +250,13 @@ class RobotLive:
                 _LOGGER.debug("Robot at %s now keeps a Play session journal", self.client.host)
                 self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
             return
+        if not self.has_schedule and await self.client.has_schedule():
+            _LOGGER.debug("Robot at %s now has the Schedule", self.client.host)
+            self.hass.config_entries.async_schedule_reload(self.entry.entry_id)
+        await self._give_time()
+
+    async def _give_time(self, _now: datetime | None = None) -> None:
+        """Set the Robot clock from Home Assistant's."""
         now = dt_util.now()
         offset = now.utcoffset()
         try:
@@ -236,9 +264,10 @@ class RobotLive:
                 int(time.time() * 1000),
                 int(offset.total_seconds() // 60) if offset is not None else 0,
                 self.hass.config.time_zone or "",
+                zone_offsets(dt_util.get_default_time_zone(), int(time.time())),
             )
         except RobotError as err:
-            # Only the journal's dates and Sessions today suffer: carry on.
+            # The Schedule waits, the journal isn't dated; the rest works: carry on.
             _LOGGER.debug("Robot at %s: could not set its clock: %s", self.client.host, err)
 
     async def _on_state(self, state: RobotState) -> None:

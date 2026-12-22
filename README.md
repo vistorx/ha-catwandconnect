@@ -14,8 +14,8 @@ The Home Assistant integration for [CatWandConnect](https://github.com/vistorx/C
 
 - **Finds the robot by itself.** Home Assistant shows it under *Discovered*; click **Add** and it's set up. No MQTT broker, no extra user.
 - **Talks to it directly** on your local network, with live updates and no cloud.
-- **Same entities as the MQTT connection:** Play session switch and Session duration, Speed (the robot's speed slider), Play session end (when the running session ends, shown as *in 7 minutes*), Stow button, Activity, position and maximum speed of each axis, and, with a firmware that keeps the Play session journal, a *Play session* event (started, ended, stopped, refused, with `source` and `reason`) and a *Sessions today* sensor. With an older firmware those two aren't created; they appear by themselves once the robot is updated.
-- **Gives the robot the time.** The robot has no clock and never goes on the internet: the integration sends it Home Assistant's time and time zone each time it connects, so its journal is dated and Sessions today is known.
+- **Same entities as the MQTT connection:** Play session switch and Session duration, Speed (the robot's speed slider), Play session end (when the running session ends, shown as *in 7 minutes*), Stow button, Activity, position and maximum speed of each axis, and, with a firmware that keeps the Play session journal, a *Play session* event (started, ended, stopped, refused, with `source` and `reason`) and a *Sessions today* sensor. With a firmware that has the Schedule: *Schedule* and *Automatic sessions* switches and a *Next Play session* sensor; the Time slots themselves are set on the robot's page. With an older firmware these aren't created; they appear by themselves once the robot is updated.
+- **Gives the robot the time.** The robot has no clock and never goes on the internet: the integration sends it Home Assistant's time and time zone each time it connects, so its Schedule runs on time, summer time included, its journal is dated and Sessions today is known.
 - **Joystick card** for your dashboards: hold and drag to move the wand, like the joystick on the robot's own page. See [Joystick card](#joystick-card).
 - **Firmware updates** from Home Assistant: it tells you when a new robot firmware is out and installs it in one click. See [Firmware updates](#firmware-updates).
 - **Ready-made dashboard**, documented on the CatWandConnect website.
@@ -72,9 +72,8 @@ See the [changelog](CHANGELOG.md). New versions are announced in the CatWandConn
 
 ## Help and bug reports
 
-Support for this integration happens in the main CatWandConnect repository, not here:
-
-- **Bug in the integration:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose), and pick *Home Assistant integration (HACS)* as the area.
+- **Bug in the integration:** [open an issue here](https://github.com/vistorx/ha-catwandconnect/issues/new/choose), with the integration's diagnostics.
+- **Problem with the robot, its page, its firmware or the MQTT connection:** [open an issue in CatWandConnect](https://github.com/vistorx/CatWandConnect/issues/new/choose).
 - **Question or setup help:** the [CatWandConnect Discord](https://discord.gg/Rbqge3v9dk).
 - **Security issue:** [report it privately](https://github.com/vistorx/CatWandConnect/security/advisories/new).
 
@@ -84,7 +83,7 @@ See [Getting help](https://vistorx.github.io/CatWandConnect/support/).
 
 A change users notice adds a line under `## Unreleased` in `CHANGELOG.md`, written for them. Releasing `vX.Y.Z` needs that section renamed to the version: the release workflow turns it into the release notes and the Discord announcement. That workflow runs in the `release` environment and waits for the owner's approval (**Actions → Release → Review deployments**).
 
-Pull requests are welcome here. For anything beyond a small fix, open an issue in [CatWandConnect](https://github.com/vistorx/CatWandConnect/issues) first so we can agree on the approach. The integration only uses the robot's documented [API](https://vistorx.github.io/CatWandConnect/api/); changes to the robot itself go to the main repository.
+Pull requests are welcome here. For anything beyond a small fix, open an [issue](https://github.com/vistorx/ha-catwandconnect/issues) first so we can agree on the approach. The integration only uses the robot's documented [API](https://vistorx.github.io/CatWandConnect/api/); changes to the robot itself go to the main repository.
 
 ## Development
 

@@ -33,6 +33,8 @@ TO_REDACT = {
     "broker",
     "user",
     "username",
+    # When the robot plays tells the owner's habits
+    "next_play",
 }
 
 

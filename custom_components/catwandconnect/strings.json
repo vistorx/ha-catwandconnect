@@ -74,7 +74,8 @@
               "home_assistant_mqtt": "Home Assistant (MQTT)",
               "home_assistant_native": "Home Assistant (integration)",
               "paw_tap": "Paw tap",
-              "schedule": "Schedule"
+              "schedule": "Schedule",
+              "stop_button": "Stop button"
             }
           },
           "reason": {
@@ -85,7 +86,7 @@
               "rest_time": "Rest time",
               "daily_limit": "Daily limit",
               "quiet_hours": "Quiet hours",
-              "automatic_off": "Automatic play off",
+              "automatic_off": "Automatic sessions off",
               "stop": "Stop",
               "stow": "Stow",
               "manual_control": "Manual control",
@@ -133,11 +134,20 @@
       },
       "sessions_today": {
         "name": "Sessions today"
+      },
+      "next_play_session": {
+        "name": "Next Play session"
       }
     },
     "switch": {
       "play_session": {
         "name": "Play session"
+      },
+      "schedule": {
+        "name": "Schedule"
+      },
+      "automatic_sessions": {
+        "name": "Automatic sessions"
       }
     },
     "update": {
