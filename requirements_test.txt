@@ -1,4 +1,4 @@
 # Pins Home Assistant 2026.10.1 (needs Python 3.14), the version CI tests against.
 pytest-homeassistant-custom-component==0.13.373
 # The harness needs this one but doesn't pin it: 10.0 broke it. Home Assistant 2026.10's own version.
-habluetooth==7.1.2
+habluetooth==9.0.0
