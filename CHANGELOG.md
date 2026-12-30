@@ -4,6 +4,18 @@ What changed in each version of the CatWandConnect integration for Home Assistan
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-30
+
+**Your robot's PIN stays private.** Nobody looking at your screen can read it any more while you type it in Home Assistant.
+
+### Highlights
+
+- **Your PIN stays hidden.** When you add a robot that has a Settings PIN, or type its new PIN, Home Assistant now masks it as you type.
+
+### Update
+
+In Home Assistant, open **Settings**, install the CatWandConnect update, then restart Home Assistant. Robots already added keep working, there is nothing to type again.
+
 ## 0.3.0 - 2026-12-22
 
 **Your cat's Play sessions, planned and followed from Home Assistant.** The robot's Schedule, its speed slider, the end of the running session and a history of what happened, all in Home Assistant. Some of it needs a recent robot firmware: what yours doesn't have simply isn't created, and appears by itself after its update.

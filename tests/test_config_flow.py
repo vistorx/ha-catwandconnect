@@ -11,6 +11,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import selector
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -35,6 +36,12 @@ async def test_user_adds_robot_without_pin(hass: HomeAssistant, robot: FakeRobot
     assert result["result"].unique_id == robot.device_id
 
 
+def _assert_pin_is_masked(result) -> None:
+    field = result["data_schema"].schema[CONF_PIN]
+    assert isinstance(field, selector.TextSelector)
+    assert field.config["type"] == selector.TextSelectorType.PASSWORD
+
+
 async def _submit_host(hass: HomeAssistant, robot: FakeRobot):
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -50,6 +57,7 @@ async def test_user_adds_robot_with_pin(hass: HomeAssistant, robot: FakeRobot) -
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "pin"
     assert result["description_placeholders"] == {"name": "CatWandConnect"}
+    _assert_pin_is_masked(result)
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_PIN: "2468"}
@@ -57,6 +65,16 @@ async def test_user_adds_robot_with_pin(hass: HomeAssistant, robot: FakeRobot) -
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["data"] == {CONF_HOST: robot.host, CONF_PIN: "2468"}
     assert result["result"].unique_id == robot.device_id
+
+
+@pytest.mark.parametrize("robot_config", [{"pin": "0042"}])
+async def test_pin_keeps_its_leading_zeros(hass: HomeAssistant, robot: FakeRobot) -> None:
+    result = await _submit_host(hass, robot)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_PIN: "0042"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_PIN] == "0042"
 
 
 @pytest.mark.parametrize("robot_config", [{"pin": "2468"}])
@@ -292,6 +310,7 @@ async def test_reauth_stores_the_new_pin(hass: HomeAssistant, robot: FakeRobot) 
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "reauth_confirm"
     assert result["description_placeholders"] == {"name": "CatWandConnect"}
+    _assert_pin_is_masked(result)
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_PIN: "1357"}

@@ -10,6 +10,7 @@ from typing import Any
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_HOST
+from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
@@ -17,7 +18,13 @@ from .api import CannotConnect, CatWandConnectClient, LockedOut, RobotInfo, Wron
 from .const import CONF_PIN, DOMAIN, MIN_API_VERSION, MIN_FIRMWARE, UPDATE_URL
 
 USER_SCHEMA = vol.Schema({vol.Required(CONF_HOST): str})
-PIN_SCHEMA = vol.Schema({vol.Required(CONF_PIN): str})
+PIN_SCHEMA = vol.Schema(
+    {
+        vol.Required(CONF_PIN): selector.TextSelector(
+            selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+        )
+    }
+)
 TOO_OLD_PLACEHOLDERS = {"min_firmware": MIN_FIRMWARE, "update_url": UPDATE_URL}
 
 _LOGGER = logging.getLogger(__name__)
